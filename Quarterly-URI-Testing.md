@@ -28,5 +28,6 @@ At the completion of the task, you'll have a "results.csv" file containing ~15,0
 
 They prefer to see the results in a pivot table.  Here are past example spreadsheets to see:
 
-* [December 2016](https://docs.google.com/spreadsheets/d/1PJJehjpgtWX3hLlrWL6Am7xZx45dwXg8erDCZwOrjiw/edit?usp=sharing)
+* [August 2017](https://docs.google.com/spreadsheets/d/1NvgPicKVbQqUhKOAAcH4E72ICUuDLpjaCgicRfp-dCw/edit?usp=sharing)
 * [March 2017](https://docs.google.com/spreadsheets/d/1MmcYqaGW25DiOiW2QD_tWU0oyvfdXUs1nLvJURR-wQc/edit?usp=sharing)
+* [December 2016](https://docs.google.com/spreadsheets/d/1PJJehjpgtWX3hLlrWL6Am7xZx45dwXg8erDCZwOrjiw/edit?usp=sharing)
