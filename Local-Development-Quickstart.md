@@ -3,8 +3,8 @@ development procedures (localhost:3000, sqlite3)
 
 ```shell
 # Clone the repository, and cd into it
-$ git clone git@github.umn.edu:Libraries/geoblacklight.git
-$ cd geoblacklight
+$ git clone git@github.com:BTAA-Geospatial-Data-Project/geoportal.git
+$ cd geoportal
 
 # Configure a sqlite3 databse, copy the example config
 $ cp config/database-example.yml config/database.yml
@@ -35,7 +35,7 @@ $ rake solr:clean
 
 # Obtain geoblacklight Solr config, symlink into <solr instance_dir>/server/solr/blacklightcore
 # Details at https://github.umn.edu/Libraries/geoblacklight-solr-config
-$ cd /somewhere/you/keep/sourcecode && git clone git@github.umn.edu:Libraries/geoblacklight-solr-config.git
+$ cd /somewhere/you/keep/sourcecode && git clone git@github.com:BTAA-Geospatial-Data-Project/geoportal-solr-config.git
 
 # Link the solr config into place
 $ ln -s /somewhere/you/keep/sourcecode/geoblacklight-solr-config /your/solr/instance_dir/server/solr/blacklightcore
