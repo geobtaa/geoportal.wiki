@@ -41,7 +41,7 @@ $ cd /somewhere/you/keep/sourcecode && git clone git@github.com:BTAA-Geospatial-
 $ ln -s /somewhere/you/keep/sourcecode/geoblacklight-solr-config /your/solr/instance_dir/server/solr/blacklightcore
 
 # Start your development Solr
-$ cd /back/to/geoblacklight
+$ cd /back/to/geoportal
 $ bundle exec rake solr:start
 
 
