@@ -32,3 +32,19 @@ is = ImageService.new(doc)
 is.send(:image_url) # Shows what URL it want to store
 is.store
 ```
+
+--
+
+### Notes
+
+```ruby
+# 2018-04-24 / GeoProd / Full harvest
+#<Sidekiq::Stats:0x0055d2c341e2e0 @stats={:processed=>12480, :failed=>71, :scheduled_size=>0, :retry_size=>0, :dead_size=>0, :processes_size=>1, :default_queue_latency=>0, :workers_size=>0, :enqueued=>0}>
+
+initialized - 0
+queued - 0
+processing - 0
+succeeded - 6824
+failed - 1681
+placeheld - 3904
+```
