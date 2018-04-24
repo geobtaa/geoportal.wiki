@@ -2,15 +2,23 @@ The B1G Geoportal harvests thumbnails for contributed documents.
 
 ## Rake Tasks
 
-* Check Sidecar States
-
+* Harvest 
 ```ruby
-RAILS_ENV=production bundle exec rake geoportal:sidecar_states
+# Fresh harvest of everything
+RAILS_ENV=production bundle exec rake geoblacklight_sidecar_images:images:precache_all
+
+# Retry unsuccessful and incomplete jobs
+RAILS_ENV=production bundle exec rake geoportal:queue_incomplete_states
+
 ```
 
-* Check Sidekiq Stats
+* Monitoring the Harvest
 
 ```ruby
+# Check Sidecar States
+RAILS_ENV=production bundle exec rake geoportal:sidecar_states
+
+# Check Sidekiq Stats
 RAILS_ENV=production bundle exec rake geoportal:sidekiq_stats
 ```
 
