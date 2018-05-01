@@ -29,7 +29,7 @@ sc = SolrDocumentSidecar.find_by(:document_id => 'ANT-REF-MS2509-001')
 cat = CatalogController.new
 resp, doc = cat.fetch(sc.document_id)
 is = ImageService.new(doc)
-is.send(:image_url) # Shows what URL it want to store
+image_url = is.send(:image_url) # Shows what URL it want to store
 is.store
 ```
 
@@ -47,4 +47,16 @@ processing - 0
 succeeded - 6824
 failed - 1681
 placeheld - 3904
+
+# 2018-05-01 / GeoProd / Incomplete state harvest
+#<Sidekiq::Stats:0x0056305346c6a0 @stats={:processed=>23677, :failed=>76, :scheduled_size=>0, :retry_size=>0, :dead_size=>0, :processes_size=>1, :default_queue_latency=>0, :workers_size=>0, :enqueued=>0}>
+
+initialized - 0
+queued - 0
+processing - 0
+succeeded - 7815
+failed - 1322
+placeheld - 3374
+
+Added: 953
 ```
