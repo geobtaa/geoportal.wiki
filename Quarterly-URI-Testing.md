@@ -2,25 +2,58 @@
 
 On a quarterly basis, we perform URI link-checking to ensure the data in the Geoportal stays current.  Each record or document in the Geoportal can contain multiple URIs: for metadata representations, for object downloads, for IIIF tiles, etc.  Currently, ~5000 docs contain roughly ~15,000 URIs.
 
-### Prepare
+### Process
 
-To prepare for the URI checking, run a query against the production solr instance to obtain a list of URIs to check.
+Check prior states
+`RAILS_ENV=production bundle exec rake geoportal:uri_states`
 
-`https://geo.btaa.org/solr/blacklightcore/select?q=*%3A*&wt=json&indent=true&fl=uuid,dct_references_s,dct_provenance_s,dc_title_s&rows=10000`
+`initialized - 0`
+`queued - 0`
+`processing - 0`
+`succeeded - 31832`
+`failed - 293`
 
-Make sure the rows param value is high enough to retrieve all of the docs in the index.  Download the results of this query -- the entire thing -- and save the file within your local development copy of the geoportal.  It should be saved within the Rails.root, under the tmp directory like this:
+Purge URIs
 
-`~/Users/<you>/Rails/geoportal/tmp/uris/uris.json`
+`RAILS_ENV=production bundle exec rake geoportal:uri_purge`
 
-If you have them, remove any old "results.csv" files.
+Process ALL URIs
 
-### Run rake task
+`RAILS_ENV=production bundle exec rake geoportal:uri_process_all`
 
-From the project's root directory, run the rake task:
+Check run states
 
-`bundle exec rake geoportal:test_uris`
+`RAILS_ENV=production bundle exec rake geoportal:uri_states`
 
-Run this overnight, as it it will take 3-4 hours to crawl all the URIs in the project.
+`initialized - 0`
+`queued - 0`
+`processing - 0`
+`succeeded - 35896`
+`failed - 754`
+
+Re-run incomplete states
+
+`RAILS_ENV=production bundle exec rake geoportal:uri_queue_incomplete_states`
+
+Check that all background jobs have completed. When enqueued is 0 everything has processed.
+
+`RAILS_ENV=production bundle exec rake geoportal:sidekiq_stats`
+
+Final run states
+`RAILS_ENV=production bundle exec rake geoportal:uri_states`
+
+`initialized - 0`
+`queued - 0`
+`processing - 0`
+`succeeded - 35913`
+`failed - 737`
+
+Produce report
+
+`RAILS_ENV=production bundle exec rake geoportal:uri_report`
+
+Download at something like:
+http://geo.btaa.org/2018-08-22_09-57-37.uri_report.csv
 
 ### Import results to Google Spreadsheet
 
