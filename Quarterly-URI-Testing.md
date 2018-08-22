@@ -4,34 +4,23 @@ On a quarterly basis, we perform URI link-checking to ensure the data in the Geo
 
 ### Process
 
-Check prior states
+1. Check prior states
+
 `RAILS_ENV=production bundle exec rake geoportal:uri_states`
 
-`initialized - 0`
-`queued - 0`
-`processing - 0`
-`succeeded - 31832`
-`failed - 293`
-
-Purge URIs
+2. Purge URIs
 
 `RAILS_ENV=production bundle exec rake geoportal:uri_purge`
 
-Process ALL URIs
+3. Process ALL URIs
 
 `RAILS_ENV=production bundle exec rake geoportal:uri_process_all`
 
-Check run states
+4. Check run states
 
 `RAILS_ENV=production bundle exec rake geoportal:uri_states`
 
-`initialized - 0`
-`queued - 0`
-`processing - 0`
-`succeeded - 35896`
-`failed - 754`
-
-Re-run incomplete states
+5. Re-run incomplete states
 
 `RAILS_ENV=production bundle exec rake geoportal:uri_queue_incomplete_states`
 
@@ -39,16 +28,11 @@ Check that all background jobs have completed. When enqueued is 0 everything has
 
 `RAILS_ENV=production bundle exec rake geoportal:sidekiq_stats`
 
-Final run states
+6. Final run states
+
 `RAILS_ENV=production bundle exec rake geoportal:uri_states`
 
-`initialized - 0`
-`queued - 0`
-`processing - 0`
-`succeeded - 35913`
-`failed - 737`
-
-Produce report
+7. Produce report
 
 `RAILS_ENV=production bundle exec rake geoportal:uri_report`
 
