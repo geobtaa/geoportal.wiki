@@ -1,28 +1,31 @@
-The B1G Geoportal harvests thumbnails for contributed documents.
+### Background
 
-## Rake Tasks
+The B1G Geoportal harvests images for thumbnail and reference images for contributed documents.
 
-* Harvest 
-```ruby
-# Fresh harvest of everything
-RAILS_ENV=production bundle exec rake geoblacklight_sidecar_images:images:precache_all
+### Process
 
-# Retry unsuccessful and incomplete jobs
-RAILS_ENV=production bundle exec rake geoportal:queue_incomplete_states
+1. Check prior states
 
-```
+`RAILS_ENV=production bundle exec rake geoportal:sidecar_states`
 
-* Monitoring the Harvest
+2. Process ALL images
 
-```ruby
-# Check Sidecar States
-RAILS_ENV=production bundle exec rake geoportal:sidecar_states
+`RAILS_ENV=production bundle exec rake geoblacklight_sidecar_images:images:precache_all`
 
-# Check Sidekiq Stats
-RAILS_ENV=production bundle exec rake geoportal:sidekiq_stats
-```
+3. Re-run incomplete states
 
-## Manually
+`RAILS_ENV=production bundle exec rake geoportal:queue_incomplete_states`
+
+Check that all background jobs have completed. When enqueued is 0 everything has processed.
+
+4. Check Sidecar States
+
+`RAILS_ENV=production bundle exec rake geoportal:sidecar_states`
+
+5. Check Sidekiq Stats
+`RAILS_ENV=production bundle exec rake geoportal:sidekiq_stats`
+
+### Manually
 
 ```ruby
 sc = SolrDocumentSidecar.find_by(:document_id => 'ANT-REF-MS2509-001')
