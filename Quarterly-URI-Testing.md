@@ -1,6 +1,6 @@
 ### Background
 
-On a quarterly basis, we perform URI link-checking to ensure the data in the Geoportal stays current.  Each record or document in the Geoportal can contain multiple URIs: for metadata representations, for object downloads, for IIIF tiles, etc.  Currently, ~5000 docs contain roughly ~15,000 URIs.
+On a quarterly basis, we perform URI link-checking to ensure the data in the Geoportal stays current.  Each record or document in the Geoportal can contain multiple URIs: for metadata representations, for object downloads, for IIIF tiles, etc.  Currently, ~16,000 docs contain roughly ~48,000 URIs.
 
 ### Process
 
