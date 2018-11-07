@@ -25,6 +25,13 @@ Check that all background jobs have completed. When enqueued is 0 everything has
 5. Check Sidekiq Stats
 `RAILS_ENV=production bundle exec rake geoportal:sidekiq_stats`
 
+6. Run Sidecar Report
+`RAILS_ENV=production bundle exec rake geoportal:sidecar_report`
+
+Outputs a datetime stamped CSV file of sidecar states and last transitions.
+Example:
+https://geo.btaa.org/2018-11-07_10-23-01.sidecar_report.csv
+
 ### Manually
 
 ```ruby
@@ -62,4 +69,16 @@ failed - 1322
 placeheld - 3374
 
 Added: 953
+
+# 2018-11-07 / GeoProd / Incomplete state harvest
+
+initialized - 1
+queued - 0
+processing - 0
+succeeded - 6896
+failed - 3127
+placeheld - 7095
+
+Lost: 919
+
 ```
