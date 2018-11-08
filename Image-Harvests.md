@@ -81,4 +81,13 @@ placeheld - 7095
 
 Lost: 919
 
+# 2018-11-08 / GeoProd / Incomplete state harvest
+
+initialized - 31
+queued - 0
+processing - 0
+succeeded - 7293
+failed - 2736
+placeheld - 7108
+
 ```
