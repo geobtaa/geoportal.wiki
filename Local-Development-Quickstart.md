@@ -1,63 +1,42 @@
-Geoblacklight should be fairly easy to run using conventional local Rails 
-development procedures (localhost:3000, sqlite3)
+Geoblacklight should be fairly easy to run.
 
 ```shell
 # Clone the repository, and cd into it
 $ git clone git@github.com:BTAA-Geospatial-Data-Project/geoportal.git
 $ cd geoportal
 
-# Configure a sqlite3 databse, copy the example config
-$ cp config/database-example.yml config/database.yml
-# Edit the DB config to uncomment the sqlite development setup
-$ $EDITOR config/database.yml
+# Create a local mysql database for the geoportal development
+# Name it something like: geoportal_development (rails convention)
 
-# Configure a solr download location
-# Copy the example solr config and set instance_dir to anywhere that makes sense 
-# on your development system
-$ cp config/solr-example.yml config/solr.yml
-$ $EDITOR config/solr.yml
+# Configure your DotEnv files
+# .env.test and .env.development
+$cp .env.test.example .env.test
+$cp .env.development.example .env.development
+# Update these files to include your database and solr connections
 
-# For instance, the solr/ directory inside(relative) the project is 
-# probably fine
-# ...in config/solr.yml...
-# instance_dir: solr
-
-# Rails initialization stuff...
-
-# Bundler dependencies
+# Bundle dependencies
 $ bundle install
 
 # Database initialization
 $ bundle exec rake db:migrate
 
-# Solr download (ONLY IF NOT ALREADY INSTALLED)
-$ rake solr:clean
+# Run the application
+# Will start Solr on localhost:8983 and populate it with the fixture docs
+# Will start Puma on localhost:3000
+$ bundle exec rake geoportal:server
 
-# Obtain geoblacklight Solr config, symlink into <solr instance_dir>/server/solr/blacklightcore
-# Details at https://github.umn.edu/Libraries/geoblacklight-solr-config
-$ cd /somewhere/you/keep/sourcecode && git clone git@github.com:BTAA-Geospatial-Data-Project/geoportal-solr-config.git
-
-# Link the solr config into place
-$ ln -s /somewhere/you/keep/sourcecode/geoblacklight-solr-config /your/solr/instance_dir/server/solr/blacklightcore
-
-# Start your development Solr
-$ cd /back/to/geoportal
-$ bundle exec rake solr:start
-
-
-# Load some sample documents into Solr
-$ bundle exec rake geoblacklight:solr:seed
-
-# Check http://localhost:8983 to verify Solr is running 
-# and has some documents loaded
-
-# Start the Rails bundled development webserver
-$ bundle exec rails server
 ```
 
-If everything went correctly, you are now running a web server on 
-`127.0.0.1:3000` and your browser should show a working Geoblacklight at 
-http://localhost:3000 and it should be searchable with a handful of documents in 
-Solr.
+If everything went correctly, you are now running the B1G Geoportal locally at [http://localhost:3000](http://localhost:3000)
 
-Solr's status should be visible at http://localhost:8983.
+Use Control-C to stop the application.
+
+Run the application test suite now
+
+```shell
+# Run the test suite
+$> RAILS_ENV=test bundle exec rake ci
+
+```
+
+If you can run the application and run the test suite successfully, you're ready to start contributing code.
