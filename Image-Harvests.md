@@ -36,9 +36,9 @@ https://geo.btaa.org/2018-11-07_10-23-01.sidecar_report.csv
 
 ```ruby
 sc = SolrDocumentSidecar.find_by(:document_id => 'ANT-REF-MS2509-001')
-cat = CatalogController.new
+cat = Blacklight::SearchService.new(config: CatalogController.blacklight_config)
 resp, doc = cat.fetch(sc.document_id)
-is = ImageService.new(doc)
+is = GeoblacklightSidecarImages::ImageService.new(doc)
 image_url = is.send(:image_url) # Shows what URL it want to store
 is.store
 ```
