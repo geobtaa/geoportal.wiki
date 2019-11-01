@@ -1,4 +1,3 @@
-# Solr Recipes and Tricks
 Sometimes you may want to make Solr do things outside of procedures described in the [Local Development Quickstart](Local-Development-Quickstart). Here's a list of some of those things.
 
 Most of these utilize [`jq`, the JSON processing command line utility](https://stedolan.github.io/jq/). Install it as appropriate for your OS, e.g. `brew install jq` or `apt-get install jq` or `yum install jq`.
