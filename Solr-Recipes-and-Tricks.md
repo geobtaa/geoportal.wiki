@@ -61,6 +61,18 @@ Combine all of the above to dump documents out of Solr on a remote server and pi
 $ ssh geoportal-server-address.example.edu \
     curl 'http://localhost:8983/solr/production/search?q=*%3A*\&start=0\&rows=100000\&wt=json' \
     | jq 'del(.response.docs[]["_version_", "score", "timestamp", "solr_bboxtype", "solr_bboxtype__minX", "solr_bboxtype__minY", "solr_bboxtype__maxX", "solr_bboxtype__maxY"])|.response.docs' \
-    # Pipe that right into Solr on your workstation!
-    | /path/to/your/workstation/solr/bin/post -c corename -type text/json
+    # Pipe that right into Solr on your workstation! ("-" at the end forces it to use stdin)
+    | /path/to/your/workstation/solr/bin/post -c corename -type application/json -
+```
+
+### Retrieve the Geoportal's nightly dump
+The Geoportal has a [nightly Rake task `rake geoportal:export_data`](https://github.com/BTAA-Geospatial-Data-Project/geoportal/blob/develop/lib/tasks/geoportal/geoportal_data_dump.rake) which dumps all records to `public/data.json` in the application root, including suppressed records. Its format is similar to [the first example above](#dump-all-data-to-json-via-curl) and requires `jq` post-processing to remove dynamic fields before it can be used for import.
+
+The dump task runs only once a day, so the records may not be as fresh as querying them directly from Solr.
+
+```shell
+# From your workstation...
+$ curl https://geo.btaa.org/data.json \
+    | jq 'del(.response.docs[]["_version_", "score", "timestamp", "solr_bboxtype", "solr_bboxtype__minX", "solr_bboxtype__minY", "solr_bboxtype__maxX", "solr_bboxtype__maxY"])|.response.docs' \
+    > ~/local-output.json
 ```
