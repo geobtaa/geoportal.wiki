@@ -3,13 +3,15 @@ Sometimes you may want to make Solr do things outside of procedures described in
 
 Most of these utilize [`jq`, the JSON processing command line utility](https://stedolan.github.io/jq/). Install it as appropriate for your OS, e.g. `brew install jq` or `apt-get install jq` or `yum install jq`.
 
+All examples use `/corename` when querying Solr. Substitute the server's real Solr core/index name.
+
 ### Dump all data to JSON via `curl`
 Connect via SSH to a Geoportal server (or use your local desktop) and execute `curl` to dump all documents to `$HOME/server-output.json` on the server. Solr treats this as a query and wraps the search results in other metadata. We need `.response.docs`. Change `rows=` if you need more than 100,000.
 
 Note: This dumps **all** fields in Solr including some calculated fields, and cannot be used to directly import back into a different Solr index.
 ```shell
 # From a geoportal server...
-$ curl 'http://localhost:8983/solr/production/search?q=*%3A*&start=0&rows=100000&wt=json' \
+$ curl 'http://localhost:8983/solr/corename/search?q=*%3A*&start=0&rows=100000&wt=json' \
     | jq '.response.docs' \
     # save to $HOME/server-output.json
     > ~/server-output.json
@@ -21,7 +23,7 @@ Same as previous, but run it from your workstation over SSH in one shot, saving 
 ```shell
 # From your workstation...
 $ ssh geoportal-server-address.example.edu \
-    curl 'http://localhost:8983/solr/production/search?q=*%3A*&start=0&rows=100000&wt=json' \
+    curl 'http://localhost:8983/solr/corename/search?q=*%3A*&start=0&rows=100000&wt=json' \
     # Extract only the search result
     | jq '.response.docs' \
     # save to $HOME/local-output.json
@@ -44,7 +46,7 @@ The following dumps documents via SSH to `local-output.json` on your workstation
 ```shell
 # From your workstation...
 $ ssh geoportal-server-address.example.edu \
-    curl 'http://localhost:8983/solr/production/search?q=*%3A*\&start=0\&rows=100000\&wt=json' \
+    curl 'http://localhost:8983/solr/corename/search?q=*%3A*\&start=0\&rows=100000\&wt=json' \
     | jq 'del(.response.docs[]["_version_", "score", "timestamp", "solr_bboxtype", "solr_bboxtype__minX", "solr_bboxtype__minY", "solr_bboxtype__maxX", "solr_bboxtype__maxY"])|.response.docs' \
     # save to $HOME/local-output.json
     > ~/local-output.json
@@ -65,7 +67,7 @@ Combine all of the above to dump documents out of Solr on a remote server and pi
 ```shell
 # Run from your workstation
 $ ssh geoportal-server-address.example.edu \
-    curl 'http://localhost:8983/solr/production/search?q=*%3A*\&start=0\&rows=100000\&wt=json' \
+    curl 'http://localhost:8983/solr/corename/search?q=*%3A*\&start=0\&rows=100000\&wt=json' \
     | jq 'del(.response.docs[]["_version_", "score", "timestamp", "solr_bboxtype", "solr_bboxtype__minX", "solr_bboxtype__minY", "solr_bboxtype__maxX", "solr_bboxtype__maxY"])|.response.docs' \
     # Pipe that right into Solr on your workstation! ("-" at the end forces it to use stdin)
     | /path/to/your/workstation/solr/bin/post -c corename -type application/json -
