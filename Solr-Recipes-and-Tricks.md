@@ -1,7 +1,7 @@
 # Solr Recipes and Tricks
 Sometimes you may want to make Solr do things outside of procedures described in the [Local Development Quickstart](Local-Development-Quickstart). Here's a list of some of those things.
 
-Most of these utilize `jq`, the JSON processing command line utility. Install it as appropriate for your OS, e.g. `brew install jq` or `apt-get install jq` or `yum install jq`.
+Most of these utilize [`jq`, the JSON processing command line utility](https://stedolan.github.io/jq/). Install it as appropriate for your OS, e.g. `brew install jq` or `apt-get install jq` or `yum install jq`.
 
 ### Dump all data to JSON via `curl`
 Connect via SSH to a Geoportal server (or use your local desktop) and execute `curl` to dump all documents to `$HOME/output.json` on the server. Solr treats this as a query and wraps the search results in other metadata. We need `.response.docs`. Change `rows=` if you need more than 100,000.
