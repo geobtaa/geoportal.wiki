@@ -22,9 +22,14 @@ $ bundle exec rake db:migrate
 
 # Run the application
 # Will start Solr on localhost:8983 and populate it with the fixture docs
-# Will start Puma on localhost:3000
+# Will start Puma on 0.0.0.0:3000, 
 $ bundle exec rake geoportal:server
 
+# Alternatively,run the server on a specific network interface or port
+# GEOPORTAL_SERVER_BIND_INTERFACE=<ip address of interface>
+# GEOPORTAL_SERVER_PORT=<alternate puma port>
+
+$ GEOPORTAL_SERVER_BIND_INTERFACE=127.0.0.1 GEOPORTAL_SERVER_PORT=3005 bundle exec rake geoportal:server
 ```
 
 If everything went correctly, you are now running the B1G Geoportal locally at [http://localhost:3000](http://localhost:3000)
