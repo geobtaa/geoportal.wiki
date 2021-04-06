@@ -1,8 +1,9 @@
-If you are having trouble getting Solr to run: (this info current with Geoportal version 2.2.1)
+If you are having trouble getting Solr to run
+
+this info current with Geoportal version 2.2.1 - steps from [@Ziiiiing](https://github.com/Ziiiiing)
 
 Besides updating the local **Gemfile** with `gem 'solr_wrapper', '~> 3.1'`, we should also check the version of Java before running the application. The Java has to be **version 1.8** ( or called **Java 8**) only so that the Solr is able to start successfully. The default Java version on my laptop was 1.15 and that's why I failed to start it.
 
-Here are some details I used for solving this issue. Hope it can help.
 
 First, check your default (or let's say current) Java version before running the application with:
 ```console
