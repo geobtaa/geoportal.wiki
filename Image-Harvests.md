@@ -1,3 +1,5 @@
+# Deprecated / 2022-11-17 EWL
+
 ### Background
 
 The B1G Geoportal harvests images for thumbnail and reference images for contributed documents.
