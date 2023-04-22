@@ -1,16 +1,13 @@
-## Text Searching from the Homepage
+## Homepage
 
-There are three search options on left side of the homepage: a keyword search box, a category browse, and filters for place name and subject.
+There are three search options on left side of the homepage: a keyword search box, a category browse, and filters for place name and subject. The homepage features a world map for geographic searches. 
 
-
-### Map Searches from the Homepage
-
-The homepage features a world map for geographic searches. 
+How to use the map:
 
 * Option 1: The user can pan the map with the mouse and zoom with the controls at the upper left. When the desired area is in view, the user can click the blue “Search here” button at the lower left. Only records that fall within the geographic extents visible on the map will be displayed.
 * Option 2: Blue marker icons indicate the center point of a resource. Cluster icons show multiple points and need to be zoomed in on to find single icons. Select a single icon and click the link in the popup to open a specific item.
 
-## Refining the Search Results
+## Search results page
 
 Once an action has taken place on the homepage, the user will be taken to a search results page. The text search box will still be present at the top, but additional options for filtering will be available. This is accomplished by selected terms under the filters on the left of the screen.
 
@@ -25,9 +22,9 @@ Once an action has taken place on the homepage, the user will be taken to a sear
 * Public/Restricted: Public records can be accessed by anyone. Restricted records require an institutional login or authentication protocal to access.
 * Institutional Access: This facet filters the restricted records by which institutions subscribe and provide access.
 
-## Understanding the Item Page
+## Item view page
 
-When a record is selected, the user is taken to its item page. This page displays links and information about the resource.
+When a record is selected, the user is taken to its item view page. This page displays metadata about the resource and includes various access and information links.
 
 ### Data Preview
 
