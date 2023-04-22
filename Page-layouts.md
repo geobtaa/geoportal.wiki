@@ -6,17 +6,6 @@ There are three search options on left side of the homepage: a keyword search bo
 
 Once an action has taken place on the homepage, the user will be taken to a search results page. The text search box will still be present at the top, but additional options for filtering will be available. This is accomplished by selected terms under the filters on the left of the screen.
 
-* Place: a text  filter for place names that were assigned to the resource by a cataloguer
-* Resource Class: allows a user to filter by only Datasets, Maps, Web Services, Imagery, Websites, Collections, or Other.
-* Resource Type: a further refinement that describes geometry type for datasets and cartographic genres for maps
-* Year: a widget that a user can limit years by typing in a start and/or end date
-* Time Period: an aggregated grouping of dates by century, half century, decade, or half-decade
-* Language: the language(s) of the map or dataset
-* Creator: a person or organization that directly developed the resource. For maps, in may include the surveyor, cartographer, and lithographer.  For geospatial data, it can include names of specific individuals or agencies.
-* Provider: The source, host, or distributor of the resource
-* Public/Restricted: Public records can be accessed by anyone. Restricted records require an institutional login or authentication protocal to access.
-* Institutional Access: This facet filters the restricted records by which institutions subscribe and provide access.
-
 ## Item view page
 
 When a record is selected, the user is taken to its item view page. This page displays metadata about the resource and includes various access and information links.
